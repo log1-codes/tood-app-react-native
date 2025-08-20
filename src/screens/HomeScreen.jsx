@@ -1,7 +1,23 @@
-import { StyleSheet, Text, View, ScrollView, SafeAreaView, Pressable } from 'react-native'
+import { StyleSheet, Text, View, TouchableOpacity, ScrollView, SafeAreaView } from 'react-native'
 import React from 'react'
 
-const HomeScreen = () => {
+const HomeScreen = ({ navigation }) => {
+  
+  // Navigation functions
+  const handleSignUp = () => {
+    navigation.navigate('SignUp');
+  };
+
+  const handleSignIn = () => {
+    navigation.navigate('SignIn');
+  };
+
+  const handleGuestMode = () => {
+    // Navigate to main app or show alert
+    alert('Guest mode - Navigate to main app here');
+    // navigation.navigate('MainApp'); // Uncomment when you have main app screen
+  };
+
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
@@ -59,21 +75,40 @@ const HomeScreen = () => {
           </View>
         </View>
 
+        {/* Call to Action */}
         <View style={styles.ctaSection}>
           <Text style={styles.ctaTitle}>Ready to get started?</Text>
           <Text style={styles.ctaSubtitle}>Join thousands of people who are already achieving more every day</Text>
         </View>
 
+        {/* Auth Buttons - NOW WITH NAVIGATION */}
         <View style={styles.authButtons}>
-          <Pressable style={styles.signupButton}>
+          <TouchableOpacity 
+            style={styles.signupButton}
+            onPress={handleSignUp}
+            activeOpacity={0.8}
+          >
             <Text style={styles.signupButtonText}>Create Account</Text>
-          </Pressable>
+          </TouchableOpacity>
           
-          <Pressable style={styles.loginButton}>
+          <TouchableOpacity 
+            style={styles.loginButton}
+            onPress={handleSignIn}
+            activeOpacity={0.8}
+          >
             <Text style={styles.loginButtonText}>Sign In</Text>
-          </Pressable>
+          </TouchableOpacity>
+          
+          <TouchableOpacity 
+            style={styles.guestButton}
+            onPress={handleGuestMode}
+            activeOpacity={0.6}
+          >
+            <Text style={styles.guestButtonText}>Continue as Guest</Text>
+          </TouchableOpacity>
         </View>
 
+        {/* Footer */}
         <View style={styles.footer}>
           <Text style={styles.footerText}>
             Start your productivity journey today
@@ -267,4 +302,4 @@ const styles = StyleSheet.create({
     color: '#9CA3AF',
     textAlign: 'center',
   },
-})
+});
