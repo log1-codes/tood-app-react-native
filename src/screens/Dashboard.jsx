@@ -26,12 +26,26 @@ const Dashboard = () => {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
 
-  const currentDate = new Date().toLocaleDateString('en-US', {
+  // Generate greeting dynamically
+  const currentDate = new Date();
+  const formattedDate = currentDate.toLocaleDateString('en-US', {
     weekday: 'long',
     year: 'numeric',
     month: 'long',
     day: 'numeric',
   });
+
+  const hour = currentDate.getHours();
+  let greeting = 'Hello';
+  if (hour >= 5 && hour < 12) {
+    greeting = 'Good Morning';
+  } else if (hour >= 12 && hour < 17) {
+    greeting = 'Good Afternoon';
+  } else if (hour >= 17 && hour < 21) {
+    greeting = 'Good Evening';
+  } else {
+    greeting = 'Good Night';
+  }
 
   const fetchTasks = useCallback(async () => {
     try {
@@ -171,8 +185,8 @@ const Dashboard = () => {
         }
       >
         <View style={styles.header}>
-          <Text style={styles.greeting}>Good Morning</Text>
-          <Text style={styles.date}>{currentDate}</Text>
+          <Text style={styles.greeting}>{greeting}</Text>
+          <Text style={styles.date}>{formattedDate}</Text>
         </View>
 
         <View style={styles.statsCard}>
