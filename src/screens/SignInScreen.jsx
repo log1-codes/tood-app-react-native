@@ -8,6 +8,7 @@ import {
   SafeAreaView,
   ScrollView,
 } from 'react-native';
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import CustomAlertComponent from '../components/CustomAlertComponent';
 import {API_URL} from '@env';
 const SignInScreen = ({ navigation }) => {
@@ -49,9 +50,11 @@ const SignInScreen = ({ navigation }) => {
       });
 
       const data = await response.json();
+    
+      if (response.ok && data.token) {
 
-      if (response.ok) {
         setIsLoading(false);
+        await AsyncStorage.setItem("token" , data.token)
         showAlert(
           'success', 
           'Welcome Back!', 
@@ -61,6 +64,8 @@ const SignInScreen = ({ navigation }) => {
             setEmail('');
             setPassword('');
             navigation.navigate('Dashboard'); 
+
+
                   }
         );
       } else {

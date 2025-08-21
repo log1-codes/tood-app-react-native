@@ -53,6 +53,7 @@ const SignUpScreen = ({ navigation }) => {
     }
 
     setIsLoading(true);
+        console.log(`${API_URL}`)
 
     try {
       const response = await fetch(`${API_URL}/auth/signup`, {
@@ -82,10 +83,13 @@ const SignUpScreen = ({ navigation }) => {
         );
       } else {
         setIsLoading(false);
+        console.log('====================================');
+        console.log(data);
+        console.log('====================================');
         showAlert(
           'error',
           'Sign Up Failed',
-          data.message || 'Failed to create account',
+          data.error || 'Failed to create account',
         );
       }
     } catch (error) {
